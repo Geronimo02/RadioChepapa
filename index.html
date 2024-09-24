@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Online Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet"> <!-- Para iconos -->
+</head>
+<body>
+    <div class="main-container">
+        <!-- Carrusel de Imágenes -->
+        <div class="card">
+            <header>
+                <h2>Galería de Imágenes</h2>
+            </header>
+            <div class="carousel-section">
+                <div class="carousel">
+                    <img class="carousel-img active" src="image1.jpg" alt="Imagen 1">
+                    <img class="carousel-img" src="image2.jpg" alt="Imagen 2">
+                    <img class="carousel-img" src="image3.jpg" alt="Imagen 3">
+                </div>
+            </div>
+        </div>
+
+        <!-- Reproductor de Música -->
+        <div class="card player-container">
+            <header class="player-header">
+                <img src="your-logo.png" alt="Your Radio Logo" class="logo">
+                <h1>Tu Radio Online</h1>
+            </header>
+
+            <!-- Controles personalizados del reproductor -->
+            <div class="audio-player">
+                <div class="audio-controls">
+                    <button id="prev-button" class="material-icons">skip_previous</button>
+                    <button id="play-button" class="material-icons">play_arrow</button>
+                    <button id="next-button" class="material-icons">skip_next</button>
+                </div>
+
+                <div class="progress-bar">
+                    <input type="range" id="progress" value="0" max="100">
+                </div>
+
+                <div class="time-info">
+                    <span id="current-time">00:00</span>
+                    <span id="duration-time">00:00</span>
+                </div>
+            </div>
+
+            <!-- Reproductor de Audio Invisible -->
+            <audio id="radio-player" src="https://cdn.instream.audio:9288/stream"></audio>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
