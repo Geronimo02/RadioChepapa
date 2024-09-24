@@ -17,6 +17,8 @@ body {
     width: 90%;
     max-width: 1400px;
     gap: 15px;
+    margin-top: 90%;
+
 }
 /* Estilo de las Tarjetas */
 .card {
