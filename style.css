@@ -18,7 +18,6 @@ body {
     max-width: 1400px;
     gap: 15px;
 }
-
 /* Estilo de las Tarjetas */
 .card {
     background-color: #1f1f1f;
@@ -27,6 +26,17 @@ body {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
     text-align: center;
     padding: 20px;
+    overflow: hidden; /* Asegúrate de que no haya desbordamiento */
+}
+
+/* Estilo del encabezado */
+.card header {
+    margin: 20px 0; /* Espacio arriba y abajo del título */
+}
+.card h2 {
+    font-size: 24px; /* Tamaño del título */
+    margin: 0; /* Elimina el margen por defecto del h2 */
+    color: white; /* Asegúrate de que el color del texto sea blanco */
 }
 
 /* Reproductor de Música */
@@ -162,20 +172,21 @@ body {
 
 .carousel {
     width: 100%;
-    height: 300px;
-    overflow: hidden;
+    height: 300px; /* Altura predeterminada para pantallas grandes */
+    overflow: hidden; /* Asegúrate de que no haya desbordamiento */
 }
 
 .carousel img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: none;
+    display: none; /* Inicialmente ocultar todas las imágenes */
 }
 
 .carousel img.active {
-    display: block;
+    display: block; /* Mostrar la imagen activa */
 }
+
 
 /* Media Queries para Mobile */
 @media (max-width: 768px) {
@@ -198,10 +209,30 @@ body {
     }
 
     .carousel {
-        height: 200px;
+        height: 200px; /* Ajusta la altura del carrusel en móviles */
     }
 
-    .carousel img {
-        object-fit: cover;
+    .card h2 {
+        font-size: 20px; /* Ajusta el tamaño del título en móviles */
+    }
+}
+
+/* Adaptación para tabletas */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%; /* Las tarjetas ocupan el 90% del ancho en tabletas */
+    }
+
+    .carousel {
+        height: 250px; /* Ajusta la altura del carrusel en tabletas */
+    }
+
+    .card h2 {
+        font-size: 24px; /* Ajusta el tamaño del título en tabletas */
     }
 }
