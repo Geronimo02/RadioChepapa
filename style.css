@@ -143,28 +143,35 @@ body {
     color: #1db954;
 }
 
+
 /* Carrusel de Imágenes */
 .carousel-section {
     position: relative;
     margin-top: 10px;
+    display: flex; /* Usar flexbox para centrar el contenido */
+    justify-content: center; /* Centrar horizontalmente */
 }
 
 .carousel {
     width: 100%;
-    height: 300px; /* Altura predeterminada para pantallas grandes */
+    height: 250px; /* Altura del carrusel */
     overflow: hidden; /* Asegúrate de que no haya desbordamiento */
+    display: flex; /* Permitir flexbox para alinear las imágenes */
+    align-items: center; /* Centrar verticalmente las imágenes */
 }
 
 .carousel img {
-    width: 100%;
-    height: auto; /* Asegúrate de que mantenga la proporción */
-    object-fit: cover; /* Esto evitará que las imágenes se deformen */
+    max-width: 80%; /* Limitar el ancho a un 80% para hacerlas más pequeñas */
+    max-height: 100%; /* Asegurarse de que las imágenes no se desborden */
+    object-fit: contain; /* Mantiene la proporción de las imágenes */
     display: none; /* Inicialmente ocultar todas las imágenes */
+    margin: 0 auto; /* Centrar las imágenes dentro del contenedor */
 }
 
 .carousel img.active {
     display: block; /* Mostrar la imagen activa */
 }
+
 
 /* Media Queries para Mobile */
 @media (max-width: 768px) {
