@@ -17,9 +17,8 @@ body {
     width: 90%;
     max-width: 1400px;
     gap: 15px;
-  
-
 }
+
 /* Estilo de las Tarjetas */
 .card {
     background-color: #1f1f1f;
@@ -144,28 +143,6 @@ body {
     color: #1db954;
 }
 
-/* Conectar Instagram */
-.connect-instagram {
-    margin-top: 20px;
-    text-align: center;
-}
-
-.connect-instagram input {
-    padding: 10px;
-    border-radius: 5px;
-    border: none;
-}
-
-.connect-instagram button {
-    margin-left: 10px;
-    padding: 10px 20px;
-    border-radius: 5px;
-    border: none;
-    background-color: #1db954;
-    color: white;
-    cursor: pointer;
-}
-
 /* Carrusel de Imágenes */
 .carousel-section {
     position: relative;
@@ -180,15 +157,14 @@ body {
 
 .carousel img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto; /* Asegúrate de que mantenga la proporción */
+    object-fit: cover; /* Esto evitará que las imágenes se deformen */
     display: none; /* Inicialmente ocultar todas las imágenes */
 }
 
 .carousel img.active {
     display: block; /* Mostrar la imagen activa */
 }
-
 
 /* Media Queries para Mobile */
 @media (max-width: 768px) {
@@ -218,7 +194,8 @@ body {
     .card h2 {
         font-size: 20px; /* Ajusta el tamaño del título en móviles */
     }
-}     /* Animación para hacer girar el logo */
+}
+
 /* Animación para hacer girar el logo */
 .rotate {
     animation: spin 2s linear infinite;
@@ -230,25 +207,5 @@ body {
     }
     to {
         transform: rotate(360deg);
-    }
-}
-/* Adaptación para tabletas */
-@media (min-width: 769px) and (max-width: 1024px) {
-    .main-container {
-        flex-direction: column;
-        align-items: center;
-        margin-top: 120%;
-    }
-
-    .card {
-        width: 90%; /* Las tarjetas ocupan el 90% del ancho en tabletas */
-    }
-
-    .carousel {
-        height: 250px; /* Ajusta la altura del carrusel en tabletas */
-    }
-
-    .card h2 {
-        font-size: 24px; /* Ajusta el tamaño del título en tabletas */
     }
 }
