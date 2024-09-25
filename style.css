@@ -218,8 +218,20 @@ body {
     .card h2 {
         font-size: 20px; /* Ajusta el tamaño del título en móviles */
     }
+}     /* Animación para hacer girar el logo */
+/* Animación para hacer girar el logo */
+.rotate {
+    animation: spin 2s linear infinite;
 }
 
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
 /* Adaptación para tabletas */
 @media (min-width: 769px) and (max-width: 1024px) {
     .main-container {
