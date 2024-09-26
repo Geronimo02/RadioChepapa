@@ -1,3 +1,4 @@
+// Inicializa el reproductor y elementos
 const playButton = document.getElementById('play-button');
 const radioPlayer = document.getElementById('radio-player');
 const logo = document.getElementById('radio-logo');
@@ -25,8 +26,8 @@ progress.addEventListener('input', () => {
     radioPlayer.currentTime = (progress.value / 100) * radioPlayer.duration;
 });
 
-// Función que maneja la reproducción o pausa del audio
-function togglePlay() {
+// Controlar reproducción y pausa
+playButton.addEventListener('click', () => {
     if (isPlaying) {
         radioPlayer.pause();
         playButton.textContent = 'play_arrow';
@@ -34,17 +35,13 @@ function togglePlay() {
     } else {
         radioPlayer.play().catch((error) => {
             console.error('Error al intentar reproducir audio:', error);
-            alert('No se puede reproducir el audio en este dispositivo.');
         });
         playButton.textContent = 'pause';
         logo.classList.add('rotate');
     }
     isPlaying = !isPlaying;
-}
+});
 
-// Controlar reproducción y pausa en dispositivos móviles y de escritorio
-playButton.addEventListener('click', togglePlay);
-playButton.addEventListener('touchstart', togglePlay); // Agrega soporte para móviles
 
 // Formatea el tiempo para mostrarlo adecuadamente
 function formatTime(seconds) {
@@ -53,12 +50,14 @@ function formatTime(seconds) {
     return `${minutes < 10 ? '0' : ''}${minutes}:${secs < 10 ? '0' : ''}${secs}`;
 }
 
-// Funciones para siguiente y anterior (si es necesario)
+// Funciones para siguiente y anterior
 prevButton.addEventListener('click', () => {
+    // Lógica para anterior
     console.log('Anterior'); // Reemplaza con la lógica que necesites
 });
 
 nextButton.addEventListener('click', () => {
+    // Lógica para siguiente
     console.log('Siguiente'); // Reemplaza con la lógica que necesites
 });
 
@@ -91,6 +90,6 @@ showImage(currentIndex);
 // Cambiar automáticamente las imágenes cada 5 segundos
 setInterval(nextImage, 5000);
 
-// Agrega los botones de navegación del carrusel
+// Agrega los botones de navegación
 prevButton.addEventListener('click', prevImage);
 nextButton.addEventListener('click', nextImage);
