@@ -35,7 +35,7 @@ playButton.addEventListener('click', () => {
     } else {
         radioPlayer.play().catch((error) => {
             console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
+            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.',error);
         });
         playButton.textContent = 'pause';
         logo.classList.add('rotate');
