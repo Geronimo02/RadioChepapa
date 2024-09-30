@@ -10,8 +10,33 @@ const nextButton = document.getElementById('next-button');
 
 let isPlaying = false;
 
-// Contexto de Audio para dispositivos móviles
+// Asegura que el contexto de audio se inicia solo después de la interacción del usuario
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+function handleAudioPlay() {
+    // Asegura que el contexto de audio esté activo (esto es necesario en dispositivos móviles)
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    if (isPlaying) {
+        radioPlayer.pause();
+        playButton.textContent = 'play_arrow';
+        logo.classList.remove('rotate');
+    } else {
+        radioPlayer.play().catch((error) => {
+            console.error('Error al intentar reproducir el audio:', error);
+            alert('No se pudo reproducir el audio. Asegúrate de que tu dispositivo permite reproducir el streaming.');
+        });
+        playButton.textContent = 'pause';
+        logo.classList.add('rotate');
+    }
+    isPlaying = !isPlaying;
+}
+
+// Controlar reproducción y pausa con eventos touch y click
+playButton.addEventListener('click', handleAudioPlay);
+playButton.addEventListener('touchstart', handleAudioPlay);
 
 // Muestra la duración del audio al cargar
 radioPlayer.addEventListener('loadedmetadata', () => {
@@ -29,49 +54,6 @@ progress.addEventListener('input', () => {
     radioPlayer.currentTime = (progress.value / 100) * radioPlayer.duration;
 });
 
-// Controlar reproducción y pausa
-playButton.addEventListener('click', () => {
-    // Asegurar que el contexto de audio esté activo (requerido en algunos navegadores móviles)
-    if (audioContext.state === 'suspended') {
-        audioContext.resume();
-    }
-
-    if (isPlaying) {
-        radioPlayer.pause();
-        playButton.textContent = 'play_arrow';
-        logo.classList.remove('rotate');
-    } else {
-        radioPlayer.play().catch((error) => {
-            console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
-        });
-        playButton.textContent = 'pause';
-        logo.classList.add('rotate');
-    }
-    isPlaying = !isPlaying;
-});
-
-// También activar el evento en pantallas táctiles (móviles)
-playButton.addEventListener('touchstart', () => {
-    if (audioContext.state === 'suspended') {
-        audioContext.resume();
-    }
-
-    if (isPlaying) {
-        radioPlayer.pause();
-        playButton.textContent = 'play_arrow';
-        logo.classList.remove('rotate');
-    } else {
-        radioPlayer.play().catch((error) => {
-            console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
-        });
-        playButton.textContent = 'pause';
-        logo.classList.add('rotate');
-    }
-    isPlaying = !isPlaying;
-});
-
 // Formatea el tiempo para mostrarlo adecuadamente
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -79,13 +61,13 @@ function formatTime(seconds) {
     return `${minutes < 10 ? '0' : ''}${minutes}:${secs < 10 ? '0' : ''}${secs}`;
 }
 
-// Funciones para siguiente y anterior
+// Funciones para siguiente y anterior (por si usas una lista de reproducción en el futuro)
 prevButton.addEventListener('click', () => {
-    console.log('Anterior'); // Lógica para anterior, aquí la puedes agregar
+    console.log('Anterior');
 });
 
 nextButton.addEventListener('click', () => {
-    console.log('Siguiente'); // Lógica para siguiente, aquí la puedes agregar
+    console.log('Siguiente');
 });
 
 // Carrusel de imágenes
