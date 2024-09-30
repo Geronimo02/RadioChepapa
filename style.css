@@ -8,61 +8,60 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .main-container {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Asegura que las tarjetas se separen */
     width: 90%;
     max-width: 1400px;
-    gap: 15px;
+    gap: 15px; /* Espacio entre las tarjetas */
+    flex-wrap: wrap; /* Permite que las tarjetas se ajusten si hay falta de espacio */
 }
 
 /* Estilo de las Tarjetas */
 .card {
     background-color: #1f1f1f;
     border-radius: 15px;
-    width: 30%;
+    width: 30%; /* Asegura que las tarjetas ocupen un tercio del ancho */
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
     text-align: center;
     padding: 20px;
-    overflow: hidden; /* Asegúrate de que no haya desbordamiento */
+    overflow: hidden;
+    margin-bottom: 20px; /* Espacio inferior entre tarjetas */
 }
 
 /* Estilo del encabezado */
-.card header {
-    margin: 20px 0; /* Espacio arriba y abajo del título */
-}
 .card h2 {
-    font-size: 24px; /* Tamaño del título */
-    margin: 0; /* Elimina el margen por defecto del h2 */
-    color: white; /* Asegúrate de que el color del texto sea blanco */
+    font-size: 24px;
+    margin: 0;
+    color: white;
 }
 
 /* Reproductor de Música */
 .player-container .player-header {
     background-color: #1db954;
-    padding: 20px;
+    padding: 50px;
 }
 
 .player-container .logo {
-    margin-top: 50px;
-    width: 150px;
+    margin-top: 20px;
+    width: 120px;
     border-radius: 50%;
     transition: transform 0.5s ease-in-out;
 }
 
 .player-container h1 {
     margin: 10px 0;
-    font-size: 22px;
+    font-size: 20px;
     color: white;
 }
 
 /* Controles personalizados del reproductor */
 .audio-player {
     background-color: #1f1f1f;
-    padding: 20px;
+    padding: 15px;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -143,51 +142,50 @@ body {
     color: #1db954;
 }
 
-
 /* Carrusel de Imágenes */
 .carousel-section {
     position: relative;
     margin-top: 10px;
-    display: flex; /* Usar flexbox para centrar el contenido */
-    justify-content: center; /* Centrar horizontalmente */
+    display: flex;
+    justify-content: center;
 }
 
 .carousel {
     width: 100%;
-    height: 250px; /* Altura del carrusel */
-    overflow: hidden; /* Asegúrate de que no haya desbordamiento */
-    display: flex; /* Permitir flexbox para alinear las imágenes */
-    align-items: center; /* Centrar verticalmente las imágenes */
+    height: 250px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
 }
 
 .carousel img {
-    max-width: 80%; /* Limitar el ancho a un 80% para hacerlas más pequeñas */
-    max-height: 100%; /* Asegurarse de que las imágenes no se desborden */
-    object-fit: contain; /* Mantiene la proporción de las imágenes */
-    display: none; /* Inicialmente ocultar todas las imágenes */
-    margin: 0 auto; /* Centrar las imágenes dentro del contenedor */
+    max-width: 80%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+    margin: 0 auto;
 }
 
 .carousel img.active {
-    display: block; /* Mostrar la imagen activa */
+    display: block;
 }
-
 
 /* Media Queries para Mobile */
 @media (max-width: 768px) {
     .main-container {
-        flex-direction: column;
+        flex-direction: column; /* Cambia a apilar en pantallas pequeñas */
         align-items: center;
-        margin-top: 120%;
+        margin-top: 20px;
     }
 
     .card {
-        width: 100%;
+        width: 100%; /* Las tarjetas ocuparán el 100% del ancho en móviles */
         margin-bottom: 20px;
     }
 
     .player-container .logo {
-        width: 100px;
+        width: 80px; /* Tamaño reducido del logo en móviles */
+        margin-top: 10px;
     }
 
     .audio-controls button {
@@ -199,7 +197,7 @@ body {
     }
 
     .card h2 {
-        font-size: 20px; /* Ajusta el tamaño del título en móviles */
+        font-size: 20px; /* Ajuste del tamaño del título en móviles */
     }
 }
 
