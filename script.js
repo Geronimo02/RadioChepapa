@@ -10,6 +10,9 @@ const nextButton = document.getElementById('next-button');
 
 let isPlaying = false;
 
+// Contexto de Audio para dispositivos móviles
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
 // Muestra la duración del audio al cargar
 radioPlayer.addEventListener('loadedmetadata', () => {
     durationLabel.textContent = formatTime(radioPlayer.duration);
@@ -28,6 +31,11 @@ progress.addEventListener('input', () => {
 
 // Controlar reproducción y pausa
 playButton.addEventListener('click', () => {
+    // Asegurar que el contexto de audio esté activo (requerido en algunos navegadores móviles)
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
     if (isPlaying) {
         radioPlayer.pause();
         playButton.textContent = 'play_arrow';
@@ -35,7 +43,28 @@ playButton.addEventListener('click', () => {
     } else {
         radioPlayer.play().catch((error) => {
             console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.',error);
+            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
+        });
+        playButton.textContent = 'pause';
+        logo.classList.add('rotate');
+    }
+    isPlaying = !isPlaying;
+});
+
+// También activar el evento en pantallas táctiles (móviles)
+playButton.addEventListener('touchstart', () => {
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    if (isPlaying) {
+        radioPlayer.pause();
+        playButton.textContent = 'play_arrow';
+        logo.classList.remove('rotate');
+    } else {
+        radioPlayer.play().catch((error) => {
+            console.error('Error al intentar reproducir audio:', error);
+            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
         });
         playButton.textContent = 'pause';
         logo.classList.add('rotate');
@@ -52,13 +81,11 @@ function formatTime(seconds) {
 
 // Funciones para siguiente y anterior
 prevButton.addEventListener('click', () => {
-    // Lógica para anterior
-    console.log('Anterior'); // Reemplaza con la lógica que necesites
+    console.log('Anterior'); // Lógica para anterior, aquí la puedes agregar
 });
 
 nextButton.addEventListener('click', () => {
-    // Lógica para siguiente
-    console.log('Siguiente'); // Reemplaza con la lógica que necesites
+    console.log('Siguiente'); // Lógica para siguiente, aquí la puedes agregar
 });
 
 // Carrusel de imágenes
@@ -90,6 +117,6 @@ showImage(currentIndex);
 // Cambiar automáticamente las imágenes cada 5 segundos
 setInterval(nextImage, 5000);
 
-// Agrega los botones de navegación
+// Agrega los botones de navegación del carrusel
 prevButton.addEventListener('click', prevImage);
 nextButton.addEventListener('click', nextImage);
