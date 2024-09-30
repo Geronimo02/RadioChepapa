@@ -19,7 +19,7 @@ function handleAudioPlay() {
         audioContext.resume().then(() => {
             togglePlay();  // Intentar reproducir después de reanudar el contexto
         }).catch((error) => {
-            console.error('Error reanudando el contexto de audio:', error);
+            console.error('Error reanudando el contexto de audio:');
         });
     } else {
         togglePlay();  // Si el contexto no está suspendido, intentar reproducir directamente
@@ -34,8 +34,7 @@ function togglePlay() {
         logo.classList.remove('rotate');
     } else {
         radioPlayer.play().catch((error) => {
-            console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
+           
         });
         playButton.textContent = 'pause';
         logo.classList.add('rotate');
