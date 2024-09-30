@@ -10,33 +10,38 @@ const nextButton = document.getElementById('next-button');
 
 let isPlaying = false;
 
-// Asegura que el contexto de audio se inicia solo después de la interacción del usuario
+// Asegurarse de que el contexto de Audio esté listo
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
 function handleAudioPlay() {
-    // Asegura que el contexto de audio esté activo (esto es necesario en dispositivos móviles)
+    // Reanudar el contexto de audio en caso de que esté suspendido (necesario en iOS)
     if (audioContext.state === 'suspended') {
-        audioContext.resume();
+        audioContext.resume().then(() => {
+            togglePlay();  // Intentar reproducir después de reanudar el contexto
+        }).catch((error) => {
+            console.error('Error reanudando el contexto de audio:', error);
+        });
+    } else {
+        togglePlay();  // Si el contexto no está suspendido, intentar reproducir directamente
     }
+}
 
+// Alternar entre reproducción y pausa
+function togglePlay() {
     if (isPlaying) {
         radioPlayer.pause();
         playButton.textContent = 'play_arrow';
         logo.classList.remove('rotate');
     } else {
         radioPlayer.play().catch((error) => {
-            console.error('Error al intentar reproducir el audio:', error);
-            alert('No se pudo reproducir el audio. Asegúrate de que tu dispositivo permite reproducir el streaming.');
+            console.error('Error al intentar reproducir audio:', error);
+            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.');
         });
         playButton.textContent = 'pause';
         logo.classList.add('rotate');
     }
     isPlaying = !isPlaying;
 }
-
-// Controlar reproducción y pausa con eventos touch y click
-playButton.addEventListener('click', handleAudioPlay);
-playButton.addEventListener('touchstart', handleAudioPlay);
 
 // Muestra la duración del audio al cargar
 radioPlayer.addEventListener('loadedmetadata', () => {
@@ -54,6 +59,10 @@ progress.addEventListener('input', () => {
     radioPlayer.currentTime = (progress.value / 100) * radioPlayer.duration;
 });
 
+// Controlar reproducción y pausa con click y touchstart para móviles
+playButton.addEventListener('click', handleAudioPlay);
+playButton.addEventListener('touchstart', handleAudioPlay);  // Para asegurar que se detecten toques en dispositivos táctiles
+
 // Formatea el tiempo para mostrarlo adecuadamente
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -61,7 +70,7 @@ function formatTime(seconds) {
     return `${minutes < 10 ? '0' : ''}${minutes}:${secs < 10 ? '0' : ''}${secs}`;
 }
 
-// Funciones para siguiente y anterior (por si usas una lista de reproducción en el futuro)
+// Funciones para botones de siguiente y anterior (si se necesita lista de reproducción en el futuro)
 prevButton.addEventListener('click', () => {
     console.log('Anterior');
 });
