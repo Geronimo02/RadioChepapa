@@ -63,6 +63,7 @@ body {
 .player-container h1 {
     margin: 10px 0;
     font-size: 20px;
+    font-weight:bold;
     color: white;
 }
 
@@ -226,11 +227,13 @@ body {
 
 /* Texto de colaboración */
 .donation-text {
-    font-size: 16px; /* Tamaño moderado del texto */
+    font-size: 9px; /* Tamaño moderado del texto */
     color: #bbbbbb; /* Color gris claro para contraste */
     margin-top: 20px; /* Espacio entre el reproductor y el texto */
     line-height: 1.6; /* Espaciado entre líneas para mejor legibilidad */
     text-align: center;
+    font-weight:bold;
+
 }
 
 .donation-text span {
