@@ -1,95 +1,266 @@
-// Inicializa el reproductor y elementos
+
+/* =========================================
+   RADIO CHE PAPÁ - REPRODUCTOR
+========================================= */
+
+// Elementos del reproductor
 const playButton = document.getElementById('play-button');
 const radioPlayer = document.getElementById('radio-player');
 const logo = document.getElementById('radio-logo');
+
 const progress = document.getElementById('progress');
 const currentTimeLabel = document.getElementById('current-time');
 const durationLabel = document.getElementById('duration-time');
+
 const prevButton = document.getElementById('prev-button');
 const nextButton = document.getElementById('next-button');
 
+
+// =========================================
+// ESTADO DEL REPRODUCTOR
+// =========================================
+
 let isPlaying = false;
 
-// Muestra la duración del audio al cargar
-radioPlayer.addEventListener('loadedmetadata', () => {
-    durationLabel.textContent = formatTime(radioPlayer.duration);
-});
 
-// Actualiza el tiempo actual mientras se reproduce
-radioPlayer.addEventListener('timeupdate', () => {
-    currentTimeLabel.textContent = formatTime(radioPlayer.currentTime);
-    progress.value = (radioPlayer.currentTime / radioPlayer.duration) * 100;
-});
+// Actualizar interfaz del reproductor
+function updatePlayerUI(playing) {
 
-// Control del progreso del audio
-progress.addEventListener('input', () => {
-    radioPlayer.currentTime = (progress.value / 100) * radioPlayer.duration;
-});
+    isPlaying = playing;
 
-// Controlar reproducción y pausa
-playButton.addEventListener('click', () => {
-    if (isPlaying) {
-        radioPlayer.pause();
-        playButton.textContent = 'play_arrow';
-        logo.classList.remove('rotate');
-    } else {
-        radioPlayer.play().catch((error) => {
-            console.error('Error al intentar reproducir audio:', error);
-            alert('No se pudo reproducir el audio. Intenta tocar el botón nuevamente.',error);
-        });
-        playButton.textContent = 'pause';
-        logo.classList.add('rotate');
+    playButton.textContent = playing
+        ? 'pause'
+        : 'play_arrow';
+
+    if (logo) {
+        logo.classList.toggle('rotate', playing);
     }
-    isPlaying = !isPlaying;
-});
-
-// Formatea el tiempo para mostrarlo adecuadamente
-function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${minutes < 10 ? '0' : ''}${minutes}:${secs < 10 ? '0' : ''}${secs}`;
 }
 
-// Funciones para siguiente y anterior
-prevButton.addEventListener('click', () => {
-    // Lógica para anterior
-    console.log('Anterior'); // Reemplaza con la lógica que necesites
+
+// =========================================
+// EVENTOS DEL AUDIO
+// =========================================
+
+// Cuando carga la metadata
+radioPlayer.addEventListener('loadedmetadata', () => {
+
+    durationLabel.textContent = formatTime(radioPlayer.duration);
+
+    console.log('Metadata del audio cargada');
 });
 
-nextButton.addEventListener('click', () => {
-    // Lógica para siguiente
-    console.log('Siguiente'); // Reemplaza con la lógica que necesites
+
+// Cuando cambia el tiempo
+radioPlayer.addEventListener('timeupdate', () => {
+
+    currentTimeLabel.textContent = formatTime(
+        radioPlayer.currentTime
+    );
+
+    if (
+        Number.isFinite(radioPlayer.duration) &&
+        radioPlayer.duration > 0
+    ) {
+
+        progress.value =
+            (radioPlayer.currentTime / radioPlayer.duration) * 100;
+    }
 });
 
-// Carrusel de imágenes
+
+// Cuando comienza a reproducir
+radioPlayer.addEventListener('playing', () => {
+
+    updatePlayerUI(true);
+
+    console.log('Radio reproduciendo correctamente');
+});
+
+
+// Cuando se pausa
+radioPlayer.addEventListener('pause', () => {
+
+    updatePlayerUI(false);
+
+    console.log('Radio pausada');
+});
+
+
+// Cuando espera señal
+radioPlayer.addEventListener('waiting', () => {
+
+    console.log('Esperando señal de audio...');
+});
+
+
+// Cuando hay un error
+radioPlayer.addEventListener('error', () => {
+
+    updatePlayerUI(false);
+
+    const error = radioPlayer.error;
+
+    console.error('Error del reproductor:', error);
+
+    if (error) {
+        console.error('Código de error:', error.code);
+        console.error('Mensaje:', error.message);
+    }
+});
+
+
+// Cuando termina el audio
+radioPlayer.addEventListener('ended', () => {
+
+    updatePlayerUI(false);
+});
+
+
+// =========================================
+// BOTÓN PLAY / PAUSE
+// =========================================
+
+playButton.addEventListener('click', async () => {
+
+    if (!radioPlayer.paused) {
+
+        radioPlayer.pause();
+
+        return;
+    }
+
+    try {
+
+        console.log('Intentando conectar con la radio...');
+
+        await radioPlayer.play();
+
+    } catch (error) {
+
+        updatePlayerUI(false);
+
+        console.error(
+            'Error al intentar reproducir audio:',
+            error
+        );
+
+        alert(
+            'No se pudo conectar con la radio. ' +
+            'Verificá tu conexión e intentá nuevamente.'
+        );
+    }
+});
+
+
+// =========================================
+// BARRA DE PROGRESO
+// =========================================
+
+progress.addEventListener('input', () => {
+
+    if (
+        Number.isFinite(radioPlayer.duration) &&
+        radioPlayer.duration > 0
+    ) {
+
+        radioPlayer.currentTime =
+            (progress.value / 100) * radioPlayer.duration;
+    }
+});
+
+
+// =========================================
+// FORMATO DE TIEMPO
+// =========================================
+
+function formatTime(seconds) {
+
+    if (!Number.isFinite(seconds)) {
+        return '00:00';
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return (
+        String(minutes).padStart(2, '0') +
+        ':' +
+        String(secs).padStart(2, '0')
+    );
+}
+
+
+// =========================================
+// CARRUSEL DE IMÁGENES
+// =========================================
+
 let currentIndex = 0;
+
 const images = document.querySelectorAll('.carousel-img');
 
+
 function showImage(index) {
+
+    if (!images.length) return;
+
     images.forEach((img, i) => {
-        img.classList.remove('active');
-        if (i === index) {
-            img.classList.add('active');
-        }
+
+        img.classList.toggle('active', i === index);
+
     });
 }
 
+
+// Siguiente imagen
 function nextImage() {
+
+    if (!images.length) return;
+
     currentIndex = (currentIndex + 1) % images.length;
+
     showImage(currentIndex);
 }
 
+
+// Imagen anterior
 function prevImage() {
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
+
+    if (!images.length) return;
+
+    currentIndex =
+        (currentIndex - 1 + images.length) % images.length;
+
     showImage(currentIndex);
 }
 
-// Inicializa el carrusel
+
+// =========================================
+// INICIALIZAR CARRUSEL
+// =========================================
+
 showImage(currentIndex);
 
-// Cambiar automáticamente las imágenes cada 5 segundos
-setInterval(nextImage, 5000);
 
-// Agrega los botones de navegación
+// Cambiar imágenes automáticamente
+if (images.length > 1) {
+
+    setInterval(nextImage, 5000);
+
+}
+
+
+// =========================================
+// BOTONES ANTERIOR / SIGUIENTE
+// =========================================
+
 prevButton.addEventListener('click', prevImage);
+
 nextButton.addEventListener('click', nextImage);
+
+
+// =========================================
+// FIN DEL SCRIPT
+// =========================================
+
+console.log('Radio Che Papá: reproductor inicializado');
